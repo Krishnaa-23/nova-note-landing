@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NovaNote — Thoughts to Actions</title>
+<style>
+  :root{
+    --bg: #081229;
+    --card: #0f1724;
+    --accent: #6ee7b7;
+    --muted: #9aa7bf;
+    --glass: rgba(255,255,255,0.04);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, #071126 0%, #07182b 100%);
+    color: #e6eef6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:24px;
+  }
+  .card{
+    width:100%;
+    max-width:980px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:14px;
+    padding:36px;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:28px;
+    align-items:center;
+  }
+  .hero h1{
+    margin:0 0 12px 0;
+    font-size:34px;
+    line-height:1.02;
+    letter-spacing:-0.5px;
+  }
+  .tag{
+    color:var(--muted);
+    margin-bottom:18px;
+  }
+  .features{
+    display:grid;
+    gap:12px;
+    margin-top:18px;
+  }
+  .feature{
+    background:var(--glass);
+    border-radius:10px;
+    padding:12px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:0 0 10px}
+  .cta-row{margin-top:22px;display:flex;gap:12px;align-items:center}
+  .btn{
+    background:linear-gradient(90deg,#10b981,#34d399);
+    color:#052018;
+    padding:12px 18px;
+    border-radius:10px;
+    border:0;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow: 0 8px 24px rgba(16,185,129,0.14);
+  }
+  .sub{
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  /* Right column card */
+  .panel{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:12px;
+    padding:18px;
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+  .mock{
+    background:linear-gradient(180deg,#071226,#08172b);
+    border-radius:10px;
+    padding:12px;
+    height:300px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .note{
+    background:#071a15;
+    border-radius:8px;
+    padding:8px 10px;
+    color:#bfffe5;
+    width:80%;
+  }
+  .small{color:var(--muted);font-size:13px}
+  footer{grid-column:1 / -1;margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+  /* responsive */
+  @media (max-width:880px){
+    .card{grid-template-columns:1fr; padding:20px}
+    .panel{order:-1}
+  }
+</style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="hero">
+      <div class="brand small">NovaNote</div>
+      <h1>Thoughts to Actions — notes that actually do things.</h1>
+      <div class="tag">Take quick notes, bake them into tiny automations, or share templates with teammates — all in one clean space.</div>
+
+      <div class="cta-row">
+        <button class="btn" id="tryBtn">Try NovaNote — It's free</button>
+        <div class="sub">No credit card • 30s setup</div>
+      </div>
+
+      <div class="features">
+        <div class="feature"><div class="dot"></div><div><strong>Smart Reminders</strong><div class="small">Convert notes into scheduled nudges.</div></div></div>
+        <div class="feature"><div class="dot"></div><div><strong>One-click Templates</strong><div class="small">Save a note as a repeatable template.</div></div></div>
+        <div class="feature"><div class="dot"></div><div><strong>Shareable Snippets</strong><div class="small">Send lightweight tasks to your team instantly.</div></div></div>
+      </div>
+    </div>
+
+    <aside class="panel" aria-hidden="false">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div><strong style="font-size:16px">Live demo</strong><div class="small">Type and click the CTA.</div></div>
+        <div class="small">Beta</div>
+      </div>
+      <div class="mock" id="mock">
+        <div class="note" id="noteText">Buy coffee, email Jo, finish README</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="convertBtn" style="padding:8px 12px;font-size:13px">Remind me</button>
+          <button class="btn" id="templateBtn" style="background:linear-gradient(90deg,#7c3aed,#a78bfa);box-shadow:0 8px 24px rgba(124,58,237,0.12)">Save template</button>
+        </div>
+        <div style="margin-top:auto;color:var(--muted);font-size:13px">Sample note preview • editable</div>
+      </div>
+    </aside>
+
+    <footer>Built for the Beginner’s League — fake product, real learning ✨</footer>
+  </div>
+
+<script>
+  // tiny interactions for the demo (no backend)
+  const tryBtn = document.getElementById('tryBtn');
+  const convertBtn = document.getElementById('convertBtn');
+  const templateBtn = document.getElementById('templateBtn');
+  const noteText = document.getElementById('noteText');
+
+  tryBtn.addEventListener('click', ()=> {
+    tryBtn.textContent = 'Signed up ✓';
+    tryBtn.disabled = true;
+    setTimeout(()=> {
+      tryBtn.textContent = "Try NovaNote — It's free";
+      tryBtn.disabled = false;
+    }, 2400);
+  });
+
+  convertBtn.addEventListener('click', ()=> {
+    const t = noteText.textContent;
+    alert('Reminder set for: ' + t);
+  });
+
+  templateBtn.addEventListener('click', ()=> {
+    alert('Template saved: "' + noteText.textContent + '"');
+  });
+
+  // make note editable for demo
+  noteText.contentEditable = true;
+  noteText.addEventListener('input', ()=> {
+    noteText.style.opacity = 1;
+  });
+</script>
+</body>
+</html>
